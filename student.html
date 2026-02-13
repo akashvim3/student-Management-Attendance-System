@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Student Management Portal - Add students and track attendance">
+    <meta name="keywords" content="student management, attendance tracking, student portal, education">
+    <meta name="author" content="Akash Vimal">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Student Portal - Attendance Management System">
+    <meta property="og:description" content="Manage students and track attendance efficiently">
+    <meta property="og:type" content="website">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="icon" type="image/png"
+        href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
+    <title>Student Portal - Student Management Attendance System | Akash Vimal</title>
+</head>
+
+<body>
+    <!-- Skip Navigation Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="nav-logo" aria-label="Home - AkashVimal">
+                <i class="fas fa-graduation-cap me-2"></i>AkashVimal
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="nav-menu">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li class="nav-item" role="none">
+                    <a href="index.html" class="nav-link" role="menuitem">
+                        <i class="fas fa-home d-lg-none me-2"></i>Home
+                    </a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="about.html" class="nav-link" role="menuitem">
+                        <i class="fas fa-info-circle d-lg-none me-2"></i>About
+                    </a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="student.html" class="nav-link active" role="menuitem" aria-current="page">
+                        <i class="fas fa-user-graduate d-lg-none me-2"></i>Student
+                    </a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="contact.html" class="nav-link" role="menuitem">
+                        <i class="fas fa-envelope d-lg-none me-2"></i>Contact
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Logout Button -->
+            <div class="nav-logout d-none d-lg-block">
+                <a href="index.html" class="btn btn-outline-light btn-sm" onclick="logout()">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Page Header -->
+        <section class="page-header student-page-header" aria-labelledby="page-title">
+            <div class="container">
+                <h1 id="page-title">
+                    <i class="fas fa-user-graduate me-3"></i>Student Management Portal
+                </h1>
+                <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html"><i class="fas fa-home me-1"></i>Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Student Portal</li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Student Form Section -->
+        <section class="student-form-section py-4" aria-labelledby="form-heading">
+            <div class="container">
+                <div class="studentData">
+                    <h2 id="form-heading" class="text-center mb-4">
+                        <i class="fas fa-user-plus me-2"></i>Add New Student
+                    </h2>
+                    <form action="" id="form1" class="student-form" novalidate>
+                        <div class="row g-3 align-items-end">
+                            <div class="col-lg-3 col-md-6">
+                                <label for="name" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Student Name
+                                </label>
+                                <input type="text" class="form-control" id="name" placeholder="Enter name" required>
+                                <div class="invalid-feedback">Please enter student name</div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <label for="number" class="form-label">
+                                    <i class="fas fa-phone me-2"></i>Phone Number
+                                </label>
+                                <input type="tel" class="form-control" id="number" placeholder="Enter phone" required
+                                    pattern="[0-9]{10,}" title="Please enter a valid phone number">
+                                <div class="invalid-feedback">Please enter valid phone number</div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <label for="city" class="form-label">
+                                    <i class="fas fa-city me-2"></i>City
+                                </label>
+                                <input type="text" class="form-control" id="city" placeholder="Enter city" required>
+                                <div class="invalid-feedback">Please enter city</div>
+                            </div>
+                            <div class="col-lg-2 col-md-4">
+                                <label for="rollNo" class="form-label">
+                                    <i class="fas fa-id-card me-2"></i>Roll Number
+                                </label>
+                                <input type="text" class="form-control" id="rollNo" placeholder="Roll No." required>
+                                <div class="invalid-feedback">Please enter roll number</div>
+                            </div>
+                            <div class="col-lg-1 col-md-2">
+                                <input type="submit" class="btn btn-warning w-100" value="Add">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Attendance Summary Section -->
+        <section class="attendance-summary-section py-4" aria-labelledby="summary-heading">
+            <div class="container">
+                <div class="attendance-summary">
+                    <h3 id="summary-heading" class="mb-4">
+                        <i class="fas fa-chart-bar me-2"></i>Attendance Summary
+                    </h3>
+                    <div class="summary-controls">
+                        <div class="row g-3 align-items-center">
+                            <div class="col-lg-auto">
+                                <label for="date-selector" class="form-label mb-0">
+                                    <i class="fas fa-calendar me-2"></i>Select Date:
+                                </label>
+                            </div>
+                            <div class="col-lg-auto">
+                                <input type="date" id="date-selector" class="form-control" value="">
+                            </div>
+                            <div class="col-lg-auto">
+                                <button class="btn btn-primary" onclick="filterByDate()">
+                                    <i class="fas fa-filter me-1"></i>Filter
+                                </button>
+                            </div>
+                            <div class="col-lg-auto">
+                                <button class="btn btn-secondary" onclick="showAllDates()">
+                                    <i class="fas fa-list me-1"></i>Show All
+                                </button>
+                            </div>
+                            <div class="col-lg-auto ms-lg-auto">
+                                <button class="btn btn-success" onclick="exportData()">
+                                    <i class="fas fa-download me-1"></i>Export Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="summary-stats mt-4">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="stat-card">
+                                    <div class="stat-icon total">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h4>Total Students</h4>
+                                        <p id="total-students" class="stat-number">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stat-card">
+                                    <div class="stat-icon present">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h4>Present Today</h4>
+                                        <p id="present-count" class="stat-number">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stat-card">
+                                    <div class="stat-icon absent">
+                                        <i class="fas fa-times-circle"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h4>Absent Today</h4>
+                                        <p id="absent-count" class="stat-number">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Table Section -->
+        <section class="student-table-section py-4" aria-labelledby="table-heading">
+            <div class="container">
+                <div class="table-responsive">
+                    <table class="student-table" aria-labelledby="table-heading">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col"><i class="fas fa-user me-2"></i>Name</th>
+                                <th scope="col"><i class="fas fa-phone me-2"></i>Number</th>
+                                <th scope="col"><i class="fas fa-city me-2"></i>City</th>
+                                <th scope="col"><i class="fas fa-id-card me-2"></i>Roll No.</th>
+                                <th scope="col"><i class="fas fa-clipboard-check me-2"></i>Attendance</th>
+                                <th scope="col"><i class="fas fa-cogs me-2"></i>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody">
+                            <!-- Student rows will be dynamically added here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state text-center py-5" style="display: none;">
+                    <i class="fas fa-users fa-4x text-muted mb-3"></i>
+                    <h3>No Students Added Yet</h3>
+                    <p class="text-muted">Add your first student using the form above.</p>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loading-state" class="loading-state text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Loading student data...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Attendance History Modal -->
+    <div id="attendanceModal" class="modal" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title" class="modal-title">
+                        <i class="fas fa-history me-2"></i>Attendance History
+                    </h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="attendanceHistory" class="attendance-history-container">
+                        <!-- Attendance history will be dynamically added here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div id="editStudentModal" class="modal" aria-labelledby="edit-modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="edit-modal-title" class="modal-title">
+                        <i class="fas fa-edit me-2"></i>Edit Student
+                    </h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editStudentForm">
+                        <input type="hidden" id="edit-student-index">
+                        <div class="mb-3">
+                            <label for="edit-name" class="form-label">Student Name</label>
+                            <input type="text" class="form-control" id="edit-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-number" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="edit-number" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-city" class="form-label">City</label>
+                            <input type="text" class="form-control" id="edit-city" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-rollNo" class="form-label">Roll Number</label>
+                            <input type="text" class="form-control" id="edit-rollNo" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="saveStudentEdit()">
+                        <i class="fas fa-save me-1"></i>Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteConfirmModal" class="modal" aria-labelledby="delete-modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h3 id="delete-modal-title" class="modal-title">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Confirm Delete
+                    </h3>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this student? This action cannot be undone.</p>
+                    <p class="text-muted mb-0">Note: All attendance records for this student will also be deleted.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Cancel
+                    </button>
+                    <button type="button" class="btn btn-danger" id="confirm-delete-btn">
+                        <i class="fas fa-trash me-1"></i>Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="notification-toast" class="toast align-items-center border-0" role="alert" aria-live="assertive"
+            aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toast-message"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5><i class="fas fa-graduation-cap me-2"></i>AkashVimal</h5>
+                    <p class="small">Professional attendance management solution for educational institutions.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links small">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Support</h5>
+                    <p class="small">Need help? <a href="contact.html">Contact us</a> for technical support.</p>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="small mb-0">&copy; 2026 Student Management Attendance System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="small mb-0">Developed by <a href="#">Akash Vimal</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="assets/js/student.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Professional Student Management Attendance System - Track and manage student attendance efficiently">
+    <meta name="keywords" content="attendance management, student tracking, education, school management">
+    <meta name="author" content="Akash Vimal">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Student Management Attendance System">
+    <meta property="og:description" content="Efficient attendance management solution for educational institutions">
+    <meta property="og:type" content="website">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="icon" type="image/png"
+        href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
+    <title>Student Management Attendance System | Akash Vimal</title>
+</head>
+
+<body>
+    <!-- Skip Navigation Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="nav-logo" aria-label="Home - AkashVimal">
+                <i class="fas fa-graduation-cap me-2"></i>AkashVimal
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="nav-menu">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li class="nav-item" role="none">
+                    <a href="index.html" class="nav-link active" role="menuitem" aria-current="page">
+                        <i class="fas fa-home d-lg-none me-2"></i>Home
+                    </a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="about.html" class="nav-link" role="menuitem">
+                        <i class="fas fa-info-circle d-lg-none me-2"></i>About
+                    </a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="student.html" class="nav-link" role="menuitem">
+                        <i class="fas fa-user-graduate d-lg-none me-2"></i>Student
+                    </a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="contact.html" class="nav-link" role="menuitem">
+                        <i class="fas fa-envelope d-lg-none me-2"></i>Contact
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section" aria-labelledby="hero-heading">
+            <div class="heading">
+                <h1 id="hero-heading">
+                    <i class="fas fa-clipboard-check me-3"></i>Attendance Management System
+                </h1>
+            </div>
+            <h2 id="school" class="school-name">
+                <i class="fas fa-university me-2"></i>Creative Convent College
+            </h2>
+        </section>
+
+        <!-- Login Section -->
+        <section class="login-section" aria-labelledby="login-heading">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="login-card">
+                            <div class="row g-0">
+                                <div class="col-md-6 login-image-section">
+                                    <div class="image">
+                                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=600&fit=crop"
+                                            alt="Creative Convent College Building" loading="lazy">
+                                    </div>
+                                    <div class="login-overlay">
+                                        <h3>Welcome Back</h3>
+                                        <p>Sign in to access the attendance management dashboard</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 login-form-section">
+                                    <div class="right">
+                                        <h2 class="login_head" id="login-heading">
+                                            <i class="fas fa-user-circle me-2"></i>Teacher Login
+                                        </h2>
+                                        <form action="" id="form" class="login-form" novalidate>
+                                            <div class="mb-3">
+                                                <label for="name" class="form-label">
+                                                    <i class="fas fa-user me-2"></i>Username
+                                                </label>
+                                                <input type="text" id="name" class="form-control"
+                                                    placeholder="Enter your username" required
+                                                    aria-describedby="usernameHelp">
+                                                <div class="invalid-feedback">Please enter your username</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="password" class="form-label">
+                                                    <i class="fas fa-lock me-2"></i>Password
+                                                </label>
+                                                <div class="password-input-wrapper">
+                                                    <input type="password" id="password" class="form-control"
+                                                        placeholder="Enter your password" required>
+                                                    <button type="button" class="password-toggle"
+                                                        aria-label="Toggle password visibility">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                </div>
+                                                <div class="invalid-feedback">Please enter your password</div>
+                                            </div>
+                                            <div class="d-grid gap-2">
+                                                <input type="submit" class="btn btn-warning btn-lg login-btn"
+                                                    id="submit" value="Sign In">
+                                            </div>
+                                            <div class="login-hints mt-3 text-center">
+                                                <p class="text-muted small">
+                                                    <i class="fas fa-info-circle me-1"></i>
+                                                    Demo: Username: <strong>Akash</strong> | Password:
+                                                    <strong>vimal</strong>
+                                                </p>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section py-5" aria-labelledby="features-heading">
+            <div class="container">
+                <h2 id="features-heading" class="text-center mb-5">
+                    <i class="fas fa-star me-2"></i>System Features
+                </h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="feature-card h-100">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Student Management</h3>
+                            <p>Easily add, edit, and manage student information with detailed records.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card h-100">
+                            <div class="feature-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <h3>Attendance Tracking</h3>
+                            <p>Mark and track student attendance in real-time with date-based filtering.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card h-100">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h3>Analytics & Reports</h3>
+                            <p>View comprehensive attendance reports and analytics dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4><i class="fas fa-graduation-cap me-2"></i>AkashVimal</h4>
+                    <p>Professional attendance management solution for educational institutions.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right me-2"></i>Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right me-2"></i>About</a></li>
+                        <li><a href="student.html"><i class="fas fa-chevron-right me-2"></i>Student Portal</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right me-2"></i>Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info-list">
+                        <li><i class="fas fa-map-marker-alt me-2"></i>Creative Convent College, 123 Education Street
+                        </li>
+                        <li><i class="fas fa-envelope me-2"></i>akash.vimal@example.com</li>
+                        <li><i class="fas fa-phone me-2"></i>+1 (123) 456-7890</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2026 Student Management Attendance System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Developed by <a href="#">Akash Vimal</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="assets/js/scripts.js"></script>
+</body>
+
+</html>
